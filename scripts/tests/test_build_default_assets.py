@@ -446,7 +446,7 @@ class ConfiguredAssetsTest(unittest.TestCase):
             idx = json.loads(leg_files["index.json"][0])
             self.assertEqual(idx["xiaozhi_wake"]["model"], "xiaozhi_wake.xzwk")
             self.assertEqual(idx["xiaozhi_wake"]["language_mode"], "auto")
-            self.assertEqual(idx["xiaozhi_wake"]["keywords"][0]["text"], "Hey Nova")
+            self.assertEqual(idx["xiaozhi_wake"]["keywords"][0]["text"], "你好小智")
 
 
 if __name__ == "__main__":
