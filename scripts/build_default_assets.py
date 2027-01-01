@@ -709,7 +709,9 @@ def default_xiaozhi_wake_defaults_from_sdkconfig(sdkconfig_path):
             "sensitivity_offset": 0,
             "enable_fuzzy": True,
             "keywords": [
-                {"text": "你好小智", "tokens": [216, 115, 345, 387]},
+                {"text": "你好小智", "pronunciation": "ni hao xiao zhi"},
+                {"text": "小智小智", "pronunciation": "xiao zhi xiao zhi"},
+                {"text": "你好小润", "pronunciation": "ni hao xiao run"},
             ],
         }
     return {

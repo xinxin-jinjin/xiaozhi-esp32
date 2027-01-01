@@ -1763,9 +1763,12 @@ def build_board(
         ]
         build_option_sdkconfig: list[str] = []
         selected_build_options: Optional[dict[str, object]] = None
-        selected_language, option = _language_sdkconfig_option(
-            _DEFAULT_LANGUAGE if language is None else language
-        )
+        effective_language = _DEFAULT_LANGUAGE if language is None else language
+        if language is None and _sdkconfig_assignments(sdkconfig_append).get(
+            "CONFIG_LANGUAGE_ZH_CN"
+        ) == "y":
+            effective_language = "zh-CN"
+        selected_language, option = _language_sdkconfig_option(effective_language)
         user_options.append(option)
         validation_symbols.append(
             ([option.split("=", 1)[0]], "--language")
