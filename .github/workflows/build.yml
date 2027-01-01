@@ -3,6 +3,11 @@ name: Build Boards
 on:
   # Manual runs exercise the full matrix, including CI-specific options.
   workflow_dispatch:
+    inputs:
+      changed_files:
+        description: 'Optional newline-separated changed file paths to restrict the matrix'
+        required: false
+        default: ''
   push:
     branches:
       - main
@@ -37,11 +42,16 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
+          INPUT_CHANGED_FILES: ${{ inputs.changed_files }}
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           CHANGED_FILE="$RUNNER_TEMP/changed-files.txt"
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            git ls-files > "$CHANGED_FILE"
+            if [[ -n "$INPUT_CHANGED_FILES" ]]; then
+              printf '%s\n' "$INPUT_CHANGED_FILES" > "$CHANGED_FILE"
+            else
+              git ls-files > "$CHANGED_FILE"
+            fi
           elif [[ "$EVENT_NAME" == "pull_request" ]]; then
             # Checkout is the synthetic merge commit. Compare the PR branch
             # from its merge base, excluding unrelated updates on main.
